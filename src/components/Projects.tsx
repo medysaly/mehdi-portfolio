@@ -15,6 +15,7 @@ import {
   useTransform,
 } from "framer-motion";
 import SectionHeading from "./SectionHeading";
+import styles from "./Projects.module.css";
 import { ArrowUpRightIcon, GithubIcon } from "./icons";
 
 /** Architecture panel shown for projects with no live site to screenshot. */
@@ -28,7 +29,7 @@ type Project = {
   title: string;
   tagline: string;
   description: string;
-  highlights: string[];
+  highlights: { topic: string; text: string }[];
   stack: string[];
   link?: string;
   github?: string;
@@ -48,8 +49,14 @@ const featured: Project[] = [
     description:
       "An ongoing team project deploying Memos on AWS with Terraform-managed networking, a private RDS PostgreSQL database, and scoped access to secrets and infrastructure.",
     highlights: [
-      "Deployed Dockerized Memos on EC2 with private RDS PostgreSQL, Secrets Manager, and scoped IAM; troubleshot SSH connectivity and verified database persistence",
-      "Provisioned six subnets across two Availability Zones with Terraform, including route tables and security groups; documented the setup and reviewed peer pull requests",
+      {
+        topic: "Deployment",
+        text: "Deployed Dockerized Memos on EC2 with private RDS PostgreSQL, Secrets Manager, and scoped IAM; troubleshot SSH connectivity and verified database persistence",
+      },
+      {
+        topic: "Network",
+        text: "Provisioned six subnets across two Availability Zones with Terraform, including route tables and security groups; documented the setup and reviewed peer pull requests",
+      },
     ],
     stack: [
       "EC2",
@@ -80,9 +87,18 @@ const featured: Project[] = [
     description:
       "Serverless FinOps monitoring for AWS: daily cost digests, idle-resource detection, tag enforcement, and anomaly alerts, all running for under $2/month.",
     highlights: [
-      "Automated daily cost and waste monitoring (spend digests, idle-resource detection, tag-compliance checks via AWS Config, and cost-anomaly detection) across four event-driven Python Lambdas on EventBridge Scheduler and SNS, pushing findings to Slack and Telegram in real time",
-      "Persisted findings to DynamoDB and surfaced them in a React dashboard served through an API Gateway HTTP API and S3/CloudFront",
-      "Provisioned the whole stack as code with Terraform (remote S3 state, DynamoDB locking) and shipped it via GitHub Actions CI/CD using OIDC federation, with zero static AWS credentials",
+      {
+        topic: "Alerts",
+        text: "Automated daily cost and waste monitoring (spend digests, idle-resource detection, tag-compliance checks via AWS Config, and cost-anomaly detection) across four event-driven Python Lambdas on EventBridge Scheduler and SNS, pushing findings to Slack and Telegram in real time",
+      },
+      {
+        topic: "Dashboard",
+        text: "Persisted findings to DynamoDB and surfaced them in a React dashboard served through an API Gateway HTTP API and S3/CloudFront",
+      },
+      {
+        topic: "Security",
+        text: "Provisioned the whole stack as code with Terraform (remote S3 state, DynamoDB locking) and shipped it via GitHub Actions CI/CD using OIDC federation, with zero static AWS credentials",
+      },
     ],
     stack: [
       "Terraform",
@@ -114,9 +130,18 @@ const featured: Project[] = [
     description:
       "A serverless AI market brief on AWS. Pulls real price and news data, summarizes it with Claude, and runs hands-free on a daily schedule, every piece of it provisioned as code.",
     highlights: [
-      "Automated a daily AI market brief that pulls price and news data via yfinance and summarizes it with Claude, running hands-free on an EventBridge daily schedule",
-      "Guarded the LLM output with automated pytest checks (non-empty, no refusals) enforced in a GitHub Actions pipeline alongside ruff linting and a terraform plan gate",
-      "Deployed as an ARM64 container image on ECR with zero static AWS credentials via GitHub OIDC, with API keys in a single Secrets Manager secret behind a least-privilege IAM policy",
+      {
+        topic: "Pipeline",
+        text: "Automated a daily AI market brief that pulls price and news data via yfinance and summarizes it with Claude, running hands-free on an EventBridge daily schedule",
+      },
+      {
+        topic: "Testing",
+        text: "Guarded the LLM output with automated pytest checks (non-empty, no refusals) enforced in a GitHub Actions pipeline alongside ruff linting and a terraform plan gate",
+      },
+      {
+        topic: "Deployment",
+        text: "Deployed as an ARM64 container image on ECR with zero static AWS credentials via GitHub OIDC, with API keys in a single Secrets Manager secret behind a least-privilege IAM policy",
+      },
     ],
     stack: [
       "Python",
@@ -148,9 +173,18 @@ const featured: Project[] = [
     description:
       "A full-stack AI website on a serverless AWS backend: a React site with an AI chatbot and a Vapi voice receptionist that answer questions, book appointments, and capture leads.",
     highlights: [
-      "Built and deployed the site and serverless backend end to end, across three Lambdas behind API Gateway, with infrastructure as code in AWS SAM",
-      "Cut chatbot latency and Bedrock spend by front-running a Trie-based intent classifier ahead of Claude Haiku 4.5 streaming responses, so common questions never reach the model",
-      "Hardened it with a WAFv2 web ACL, HMAC-verified webhooks, least-privilege IAM, and Secrets Manager, over a DynamoDB data layer with Global Secondary Indexes, tested through a GitHub Actions pytest pipeline",
+      {
+        topic: "Platform",
+        text: "Built and deployed the site and serverless backend end to end, across three Lambdas behind API Gateway, with infrastructure as code in AWS SAM",
+      },
+      {
+        topic: "Latency",
+        text: "Cut chatbot latency and Bedrock spend by front-running a Trie-based intent classifier ahead of Claude Haiku 4.5 streaming responses, so common questions never reach the model",
+      },
+      {
+        topic: "Security",
+        text: "Hardened it with a WAFv2 web ACL, HMAC-verified webhooks, least-privilege IAM, and Secrets Manager, over a DynamoDB data layer with Global Secondary Indexes, tested through a GitHub Actions pytest pipeline",
+      },
     ],
     stack: [
       "React",
@@ -174,9 +208,18 @@ const featured: Project[] = [
     description:
       "Retrieval-augmented generation over policy documents, with hybrid retrieval and cross-encoder reranking, scored against a real evaluation set rather than vibes.",
     highlights: [
-      "Built a RAG pipeline with hybrid retrieval (dense embeddings and BM25) and cross-encoder reranking, measured with RAGAS at 1.00 faithfulness and 1.00 context precision on a 10-question evaluation set",
-      "Engineered the ingestion and chunking pipeline with unit tests and a GitHub Actions CI pipeline, documenting the key retrieval design tradeoffs",
-      "Served it through a FastAPI backend with a Streamlit UI, containerized with Docker and deployed on Hugging Face Spaces",
+      {
+        topic: "Retrieval",
+        text: "Built a RAG pipeline with hybrid retrieval (dense embeddings and BM25) and cross-encoder reranking, measured with RAGAS at 1.00 faithfulness and 1.00 context precision on a 10-question evaluation set",
+      },
+      {
+        topic: "Evaluation",
+        text: "Engineered the ingestion and chunking pipeline with unit tests and a GitHub Actions CI pipeline, documenting the key retrieval design tradeoffs",
+      },
+      {
+        topic: "Deployment",
+        text: "Served it through a FastAPI backend with a Streamlit UI, containerized with Docker and deployed on Hugging Face Spaces",
+      },
     ],
     stack: [
       "Python",
@@ -210,9 +253,18 @@ const featured: Project[] = [
     description:
       "Live marketing site for an AI agency with an embedded chatbot (Buzz) built on Claude. Streaming responses over SSE, prompt caching, per-IP rate limiting, and a full security header policy.",
     highlights: [
-      "Prompt caching cut inference cost roughly 90%",
-      "Hardened with HSTS, CSP, and Permissions-Policy headers",
-      "Cal.com booking flow and a custom WebGL shader hero",
+      {
+        topic: "Cost",
+        text: "Prompt caching cut inference cost roughly 90%",
+      },
+      {
+        topic: "Security",
+        text: "Hardened with HSTS, CSP, and Permissions-Policy headers",
+      },
+      {
+        topic: "Design",
+        text: "Cal.com booking flow and a custom WebGL shader hero",
+      },
     ],
     stack: [
       "Next.js 16",
@@ -234,15 +286,15 @@ const featured: Project[] = [
 function SpecPanel({ panel }: { panel: Panel }) {
   return (
     // Wash lives on the parent column so screenshot and panel cards match.
-    <div className="flex h-full w-full flex-col justify-center gap-5 px-7 py-8 sm:px-9">
-      <p className="font-mono text-[11px] uppercase tracking-widest text-muted-light">
+    <div className="flex h-full w-full flex-col justify-center gap-3 px-5 py-5 sm:gap-5 sm:px-9 sm:py-8">
+      <p className="font-mono text-[11px] uppercase tracking-widest text-muted">
         {panel.label}
       </p>
 
       <ul className="space-y-2">
         {panel.steps.map((step, i) => (
           <li key={step} className="flex items-center gap-2.5">
-            <span className="font-mono text-[11px] text-muted-light">
+            <span className="font-mono text-[11px] text-muted">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span
@@ -271,11 +323,86 @@ function SpecPanel({ panel }: { panel: Panel }) {
   );
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectDetails({ project, index }: { project: Project; index: number }) {
+  const [selected, setSelected] = useState(0);
+  const id = `project-${index}`;
+  const details = project.highlights;
+
   return (
-    // Visual beside the text rather than above it, so the whole card fits on
-    // screen without vertical scrolling. Stacks back to vertical on mobile.
-    <article className="flex w-[88vw] max-w-[940px] flex-shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors duration-300 hover:border-muted-light sm:flex-row">
+    <div className={styles.details}>
+      <div role="tablist" aria-label={`${project.title} details`} className={styles.topics}>
+        {details.map(({ topic }, i) => (
+          <button
+            type="button"
+            key={topic}
+            role="tab"
+            id={`${id}-tab-${i}`}
+            aria-selected={selected === i}
+            aria-controls={`${id}-detail-${i}`}
+            tabIndex={selected === i ? 0 : -1}
+            onClick={() => setSelected(i)}
+            onKeyDown={(event) => {
+              const count = details.length;
+              let next;
+              switch (event.key) {
+                case "ArrowRight": next = (i + 1) % count; break;
+                case "ArrowLeft": next = (i + count - 1) % count; break;
+                case "Home": next = 0; break;
+                case "End": next = count - 1; break;
+                default: return;
+              }
+              event.preventDefault();
+              setSelected(next);
+              document.getElementById(`${id}-tab-${next}`)?.focus({ preventScroll: true });
+            }}
+          >
+            {topic}
+          </button>
+        ))}
+      </div>
+      {/* Stack the panels in one grid cell so changing topics never moves the controls. */}
+      <div className={styles.panels}>
+        {details.map(({ topic, text }, i) => (
+          <p
+            key={topic}
+            role="tabpanel"
+            id={`${id}-detail-${i}`}
+            aria-labelledby={`${id}-tab-${i}`}
+            aria-hidden={i !== selected}
+            tabIndex={i === selected ? 0 : -1}
+          >
+            {text}
+          </p>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({
+  project, index, active, onSelect,
+}: {
+  project: Project;
+  index: number;
+  active: boolean;
+  onSelect: (index: number) => void;
+}) {
+  return (
+    <article
+      className={styles.card}
+      aria-label={project.title}
+      aria-current={active || undefined}
+      aria-hidden={!active}
+    >
+      {!active && (
+        <button
+          type="button"
+          className={styles.preview}
+          onClick={() => onSelect(index)}
+          tabIndex={-1}
+          aria-label={`Show ${project.title}`}
+        />
+      )}
       {/* Visual. The screenshots are 16:10, but this column is tall and narrow,
           so cropping them to fill it slices the page mid-word. So the shot sits
           whole inside a browser frame, centred on the same wash the
@@ -316,9 +443,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </div>
 
       {/* Caption */}
-      <div className="min-w-0 flex-1 p-6 sm:p-7">
+      <div
+        ref={(caption) => {
+          if (caption) caption.inert = !active;
+        }}
+        className="flex min-w-0 flex-1 flex-col p-5 sm:p-6 lg:p-7"
+      >
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="font-mono text-[12px] text-muted-light">
+          <span className={styles.number}>
             {String(index + 1).padStart(2, "0")}
           </span>
           <h3 className="font-display text-[20px] font-bold tracking-[-0.03em] text-ink sm:text-[22px]">
@@ -339,20 +471,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.description}
         </p>
 
-        <ul className="mt-4 space-y-2">
-          {project.highlights.map((point) => (
-            <li
-              key={point}
-              className="flex gap-2.5 font-body text-[13px] leading-relaxed text-muted"
-            >
-              <span
-                aria-hidden
-                className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-accent"
-              />
-              {point}
-            </li>
-          ))}
-        </ul>
+        <ProjectDetails project={project} index={index} />
 
         <div className="mt-4 flex flex-wrap gap-1.5">
           {project.stack.map((tech) => (
@@ -365,7 +484,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ))}
         </div>
 
-        <div className="mt-5 flex flex-wrap gap-2.5">
+        <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
           {project.link && (
             <a
               href={project.link}
@@ -398,26 +517,39 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-function ProgressCue({
-  active,
-  onSelect,
-  hint,
-}: {
+type Controls = {
   active: number;
-  onSelect: (i: number) => void;
-  hint: string;
-}) {
-  return (
-    <div className="mx-auto mt-8 flex max-w-6xl items-center justify-center gap-4 px-6 lg:px-8">
-      <span className="font-mono text-[13px] text-muted">
-        {String(active + 1).padStart(2, "0")}
-        <span className="text-muted-light">
-          {" "}
-          / {String(featured.length).padStart(2, "0")}
-        </span>
-      </span>
+  onSelect: (index: number) => void;
+};
 
-      <div className="flex items-center gap-1.5">
+function Cards({ active, onSelect }: Controls) {
+  return featured.map((project, i) => (
+    <ProjectCard
+      key={project.title}
+      project={project}
+      index={i}
+      active={i === active}
+      onSelect={onSelect}
+    />
+  ));
+}
+
+function ProgressCue({ active, onSelect }: Controls) {
+  return (
+    <div className={styles.controls} role="group" aria-label="Project navigation">
+      <button
+        type="button"
+        aria-label="Previous project"
+        aria-disabled={active === 0}
+        onClick={() => active > 0 && onSelect(active - 1)}
+      >
+        <Arrow />
+      </button>
+      <div className={styles.position} aria-live="polite" aria-atomic="true">
+        <span>{String(active + 1).padStart(2, "0")} / {String(featured.length).padStart(2, "0")}</span>
+        <strong>{featured[active].title}</strong>
+      </div>
+      <div className={styles.steps}>
         {featured.map((project, i) => (
           <button
             key={project.title}
@@ -425,17 +557,26 @@ function ProgressCue({
             onClick={() => onSelect(i)}
             aria-label={`Go to ${project.title}`}
             aria-current={i === active}
-            className={`h-1 rounded-full transition-all duration-300 ${
-              i === active ? "w-8 bg-ink" : "w-4 bg-line hover:bg-muted-light"
-            }`}
           />
         ))}
       </div>
-
-      <span className="hidden font-mono text-[13px] text-muted-light sm:inline">
-        {hint}
-      </span>
+      <button
+        type="button"
+        aria-label="Next project"
+        aria-disabled={active === featured.length - 1}
+        onClick={() => active < featured.length - 1 && onSelect(active + 1)}
+      >
+        <Arrow />
+      </button>
     </div>
+  );
+}
+
+function Arrow() {
+  return (
+    <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </svg>
   );
 }
 
@@ -445,70 +586,36 @@ function Rail() {
   const railRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
-  // Cards snap to start, so the leading card is the one the counter shows.
   const syncActive = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
-    const lead = rail.scrollLeft + rail.offsetLeft;
-    const cards = Array.from(rail.children) as HTMLElement[];
-    let nearest = 0;
-    let best = Infinity;
-    cards.forEach((card, i) => {
-      const gap = Math.abs(card.offsetLeft - lead);
-      if (gap < best) {
-        best = gap;
-        nearest = i;
-      }
-    });
-    setActive(nearest);
+    const travel = rail.scrollWidth - rail.clientWidth;
+    const last = featured.length - 1;
+    const index = travel > 0 ? Math.round(rail.scrollLeft / travel * last) : 0;
+    setActive(Math.max(0, Math.min(index, last)));
   }, []);
 
   useEffect(() => {
     const rail = railRef.current;
     if (!rail) return;
-    syncActive();
-    rail.addEventListener("scroll", syncActive, { passive: true });
-    window.addEventListener("resize", syncActive);
-    return () => {
-      rail.removeEventListener("scroll", syncActive);
-      window.removeEventListener("resize", syncActive);
-    };
+    const observer = new ResizeObserver(syncActive);
+    observer.observe(rail);
+    return () => observer.disconnect();
   }, [syncActive]);
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-      className="mt-12"
-    >
-      <div
-        ref={railRef}
-        // Padding lines the first card up with the section heading's content
-        // edge. scroll-padding has to match it: snap-start aligns to the
-        // padding edge, so without it the browser scrolls the padding straight
-        // back off and the card sits at x=0.
-        className="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 scroll-pl-6 lg:px-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:scroll-pl-[max(2rem,calc((100vw-72rem)/2+2rem))]"
-      >
-        {featured.map((project, i) => (
-          <ProjectCard key={project.title} project={project} index={i} />
-        ))}
-      </div>
+  const goTo = (i: number) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollTo({ left: (rail.scrollWidth - rail.clientWidth) * i / (featured.length - 1) });
+  };
 
-      <ProgressCue
-        active={active}
-        onSelect={(i) => {
-          const card = railRef.current?.children[i] as HTMLElement | undefined;
-          card?.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-            inline: "start",
-          });
-        }}
-        hint="keep scrolling →"
-      />
-    </motion.div>
+  return (
+    <div className="mt-8">
+      <ProgressCue active={active} onSelect={goTo} />
+      <div ref={railRef} onScroll={syncActive} className={`${styles.track} ${styles.rail} no-scrollbar`}>
+        <Cards active={active} onSelect={goTo} />
+      </div>
+    </div>
   );
 }
 
@@ -523,29 +630,19 @@ function PinnedTrack() {
   const [active, setActive] = useState(0);
 
   useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
     const measure = () => {
-      const track = trackRef.current;
-      if (!track) return;
-      // scrollWidth counts the leading padding but drops the trailing one on an
-      // overflowing flex row, so add it back, or the travel stops short
-      // and the last card ends flush against the right edge.
-      const padRight = parseFloat(getComputedStyle(track).paddingRight) || 0;
-      setDistance(
-        Math.max(0, track.scrollWidth + padRight - window.innerWidth),
-      );
+      // A translated flex track can omit the final gutter from scrollWidth.
+      const first = track.firstElementChild as HTMLElement;
+      const last = track.lastElementChild as HTMLElement;
+      setDistance(last.offsetLeft - first.offsetLeft);
     };
 
     measure();
-    window.addEventListener("resize", measure);
-
-    // Screenshots that decode late change the track width.
-    const images = Array.from(trackRef.current?.querySelectorAll("img") ?? []);
-    images.forEach((img) => img.addEventListener("load", measure));
-
-    return () => {
-      window.removeEventListener("resize", measure);
-      images.forEach((img) => img.removeEventListener("load", measure));
-    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    return () => observer.disconnect();
   }, []);
 
   const { scrollYProgress } = useScroll({
@@ -565,7 +662,6 @@ function PinnedTrack() {
     const ratio = featured.length > 1 ? i / (featured.length - 1) : 0;
     window.scrollTo({
       top: wrapper.offsetTop + ratio * distance,
-      behavior: "smooth",
     });
   };
 
@@ -579,18 +675,11 @@ function PinnedTrack() {
       className="relative"
       style={{ height: `calc(100vh + ${distance}px)` }}
     >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-        <motion.div
-          ref={trackRef}
-          style={{ x }}
-          className="flex gap-5 px-[max(2rem,calc((100vw-72rem)/2+2rem))] will-change-transform"
-        >
-          {featured.map((project, i) => (
-            <ProjectCard key={project.title} project={project} index={i} />
-          ))}
+      <div className={`${styles.pinned} sticky top-0 flex h-screen flex-col justify-center overflow-clip pt-[62px]`}>
+        <ProgressCue active={active} onSelect={goTo} />
+        <motion.div ref={trackRef} style={{ x }} className={styles.track}>
+          <Cards active={active} onSelect={goTo} />
         </motion.div>
-
-        <ProgressCue active={active} onSelect={goTo} hint="scroll to advance →" />
       </div>
     </div>
   );
@@ -630,7 +719,7 @@ export default function Projects() {
   }, [pinned]);
 
   return (
-    <section id="projects" className="scroll-mt-20 py-24 lg:py-28">
+    <section id="projects" aria-label="Selected work" aria-roledescription="carousel" className="scroll-mt-20 pb-24 pt-12 lg:pb-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <SectionHeading
           title="Selected work"

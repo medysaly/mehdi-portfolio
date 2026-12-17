@@ -150,7 +150,30 @@
   height: auto;
 }
 .annotation { filter: drop-shadow(0 5px 8px #17499f1a); }
+.annotation:focus { outline: none; }
+.annotation:focus-visible rect { stroke: #1259dc; stroke-width: 3px; }
+.stack [data-layer] { --lit: 0; }
+.stack:has([data-layer="ai"]:is(:hover, :focus-visible)) [data-layer="ai"],
+.stack:has([data-layer="app"]:is(:hover, :focus-visible)) [data-layer="app"],
+.stack:has([data-layer="infra"]:is(:hover, :focus-visible)) [data-layer="infra"] {
+  --lit: 1;
+}
+.outline { opacity: var(--lit); }
+.halo { opacity: calc(var(--lit) * .22); }
+.connection {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--lit));
+}
+.label rect {
+  stroke: #3078f5;
+  stroke-opacity: calc(.2 + .8 * var(--lit));
+  stroke-width: calc(1px + var(--lit) * 1px);
+}
+.trace:hover .wire { stroke: #2278ff; stroke-width: 2; opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
+  .connection { transition: stroke-dashoffset .24s ease-out; }
+  .outline, .halo, .trace path { transition: opacity .18s; }
+  .label rect { transition: stroke-opacity .18s, stroke-width .18s; }
   .float { animation: drift 5.5s ease-in-out infinite; }
   .signal { animation: transmit 4s ease-in-out infinite; }
   .intro > * { animation: enter .65s cubic-bezier(.2,.8,.2,1) backwards; }
@@ -158,6 +181,10 @@
   .intro > :nth-child(3) { animation-delay: .12s; }
   .actions { animation-delay: .18s; }
   .status { animation-delay: .24s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal { display: none; }
+  .actions a:hover, .scroll:hover { transform: none; }
 }
 @keyframes drift { 50% { transform: translateY(-9px); } }
 @keyframes transmit {

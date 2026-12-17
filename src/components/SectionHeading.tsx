@@ -17,7 +17,7 @@ export default function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className={align === "center" ? "text-center" : ""}
+      className={`motion-reduce:!transform-none motion-reduce:!opacity-100 ${align === "center" ? "text-center" : ""}`}
     >
       <h2 className="font-display text-[2.25rem] font-bold leading-[1.1] tracking-[-0.03em] text-ink sm:text-display-2">
         {title}

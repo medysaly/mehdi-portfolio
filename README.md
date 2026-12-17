@@ -52,9 +52,10 @@ src/
 ├── components/
 │   ├── Hero.tsx           # Introduction, project link, resume and booking
 │   ├── Hero.module.css    # Responsive hero layout and motion
-│   ├── CloudStack.tsx     # Animated SVG cloud architecture illustration
+│   ├── CloudStack.tsx     # Cloud diagram with hover and keyboard highlights
 │   ├── About.tsx          # Portrait, bio, and the tech grid
-│   ├── Projects.tsx       # Pinned carousel: vertical scroll drives it sideways
+│   ├── Projects.tsx       # Project carousel with keyboard-accessible detail tabs
+│   ├── Projects.module.css # Active card, navigation and reduced-motion styles
 │   ├── Experience.tsx     # Work timeline with expandable roles and client work
 │   ├── Experience.module.css # Responsive timeline and client branch
 │   ├── Certifications.tsx # Degree and certs, real badge art
