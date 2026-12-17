@@ -20,16 +20,19 @@ type Role = Entry & { clientEngagement?: Entry };
 
 const roles: Role[] = [
   {
-    org: "Unkommon",
+    org: "Unkommon.ai",
     title: "Founder & Cloud/AI Engineer",
-    meta: "Cloud & AI consultancy",
-    dates: "Jan 2026 – Present",
+    meta: "Full-time",
+    location: "Stamford, Connecticut, United States",
+    dates: { since: "2026-01" },
     logo: "/badges/unkommon.png",
-    summary: "I run the AWS platform behind our AI chatbot and voice receptionist.",
+    summary: "Founded Unkommon, a technology studio focused on AI applications, business automation and custom software. I lead business development and technical delivery, working directly with clients from initial requirements through implementation.",
     detail: [
-      "Founded Unkommon and lead its cloud and AI engineering, from product architecture through deployment",
-      "Built the AI platform on AWS with Python, infrastructure as code, and automated tests in GitHub Actions",
-      "Own the website, AI chatbot, and voice receptionist that answer questions, book appointments, and capture leads",
+      "Develop AI applications, intelligent assistants and automated workflows, with cloud infrastructure and integrations to support them.",
+      "Provide custom software development, modern websites, internal tools and customer portals based on each project’s requirements.",
+      "Currently delivering a paid Shopify website engagement, including development, integrations and ongoing technical coordination.",
+      "Define project scope, prepare proposals and manage client communication and delivery.",
+      "Built Unkommon’s own cloud-native AI platform using Python and AWS, with infrastructure as code and automated testing through GitHub Actions.",
     ],
     clientEngagement: {
       org: "ISA GRUTMAN",
@@ -82,6 +85,15 @@ const organizations = roles.flatMap(({ org, clientEngagement }) =>
   clientEngagement ? [org, clientEngagement.org] : [org]
 );
 
+function formatDuration(totalMonths: number) {
+  const years = Math.floor(totalMonths / 12);
+  const months = totalMonths % 12;
+  const parts = [];
+  if (years) parts.push(`${years} ${years === 1 ? "yr" : "yrs"}`);
+  if (months) parts.push(`${months} ${months === 1 ? "mo" : "mos"}`);
+  return parts.join(" ");
+}
+
 function OngoingDates({ since }: { since: string }) {
   // Count both the starting month and the current month on this static page.
   const [months, setMonths] = useState<number | null>(null);
@@ -97,8 +109,8 @@ function OngoingDates({ since }: { since: string }) {
   return (
     <>
       <time dateTime={since}>{start}</time> - Present
-      {months !== null && (
-        <span className={styles.duration}>{months} {months === 1 ? "mo" : "mos"}</span>
+      {months !== null && months > 0 && (
+        <span className={styles.duration}>{formatDuration(months)}</span>
       )}
     </>
   );
