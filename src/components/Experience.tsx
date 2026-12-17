@@ -2,29 +2,20 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
 import SectionHeading from "./SectionHeading";
+import styles from "./Experience.module.css";
 
-type Role = {
+type Entry = {
   org: string;
   title: string;
-  meta: string;
+  meta?: string;
   dates: string;
-  /** Org logo, trimmed and squared in /public/badges. */
-  badge?: string;
-  /** Monogram tile for an org with no logo art yet, same size as a badge. */
-  mark?: string;
-  /** Omit until the bullets are written. The row then renders flat, with no
-      toggle, rather than expanding onto an empty list. */
-  detail?: string[];
-  clientEngagement?: {
-    name: string;
-    title: string;
-    dates: string;
-    logo: string;
-    detail: string[];
-  };
+  logo: string;
+  summary: string;
+  detail: string[];
 };
+
+type Role = Entry & { clientEngagement?: Entry };
 
 const roles: Role[] = [
   {
@@ -32,17 +23,19 @@ const roles: Role[] = [
     title: "Founder & Cloud/AI Engineer",
     meta: "Cloud & AI consultancy",
     dates: "Jan 2026 – Present",
-    badge: "/badges/unkommon.png",
+    logo: "/badges/unkommon.png",
+    summary: "I run the AWS platform behind our AI chatbot and voice receptionist.",
     detail: [
       "Founded Unkommon and lead its cloud and AI engineering, from product architecture through deployment",
       "Built the AI platform on AWS with Python, infrastructure as code, and automated tests in GitHub Actions",
       "Own the website, AI chatbot, and voice receptionist that answer questions, book appointments, and capture leads",
     ],
     clientEngagement: {
-      name: "ISA GRUTMAN",
+      org: "ISA GRUTMAN",
       title: "Cloud & IT Consultant",
       dates: "Sep 2026 – Present",
       logo: "/badges/isa-grutman.png",
+      summary: "I’m moving the team from Microsoft 365 to Google Workspace and updating their Shopify store.",
       detail: [
         "Leading a Microsoft 365 to Google Workspace migration across email, contacts, calendars, and tasks, including account setup, licenses, and aliases",
         "Troubleshooting migration errors, reviewing import logs, and managing incremental imports ahead of the email cutover",
@@ -56,7 +49,8 @@ const roles: Role[] = [
     title: "Technology & Automation Lead",
     meta: "Remote",
     dates: "Aug–Nov 2026",
-    badge: "/badges/funktasy.png",
+    logo: "/badges/funktasy.png",
+    summary: "I automated release handoffs on AWS, ClickUp workflows, and AI content production.",
     detail: [
       "Worked on ClickUp workflow automation to replace slow manual processes",
       "Built event-driven release workflow automations on AWS with Terraform, Lambda, and EventBridge to streamline handoffs across teams",
@@ -66,9 +60,10 @@ const roles: Role[] = [
   {
     org: "Extern",
     title: "AI Agent Engineering Extern",
-    meta: "Wayfair AI Agent Engineering Externship · Remote",
+    meta: "Wayfair · Remote",
     dates: "Jul–Sep 2026",
-    badge: "/badges/extern.png",
+    logo: "/badges/extern.png",
+    summary: "I built AI agents to analyze the rug market for Wayfair.",
     detail: [
       "Built AI business-intelligence agents in n8n (self-hosted on Docker) that turned market and product data into decision-ready reports for Wayfair's rugs category",
       "Orchestrated multiple LLM providers (Google Gemini, Mistral, OpenRouter, Hugging Face) with prompt engineering and multi-step reasoning for classification, normalization, and analysis",
@@ -77,180 +72,122 @@ const roles: Role[] = [
   },
 ];
 
-function Row({
-  role,
-  isLast,
-  defaultOpen = false,
+const organizations = roles.flatMap(({ org, clientEngagement }) =>
+  clientEngagement ? [org, clientEngagement.org] : [org]
+);
+
+function TimelineEntry({
+  entry,
+  clientOf,
+  open,
+  onToggle,
 }: {
-  role: Role;
-  isLast: boolean;
-  defaultOpen?: boolean;
+  entry: Entry;
+  clientOf?: string;
+  open: boolean;
+  onToggle: (org: string) => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
-
-  // A role with no bullets yet still belongs in the list, but there is nothing
-  // to open, so it renders as a plain row without the toggle affordance.
-  const expandable = Boolean(role.detail?.length || role.clientEngagement);
-
-  const head = (
-    <>
-      {role.badge ? (
-        <Image
-          src={role.badge}
-          alt=""
-          width={176}
-          height={176}
-          sizes="56px"
-          className="h-14 w-14 flex-shrink-0 object-contain"
-        />
-      ) : (
-        <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-[#eef2fb] font-display text-[15px] font-bold tracking-tight text-[#274a78]">
-          {role.mark}
-        </span>
-      )}
-
-      <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-2">
-          <span className="font-display text-[17px] font-semibold leading-snug tracking-[-0.03em] text-ink sm:text-[18px]">
-            {role.org}
-          </span>
-        </span>
-        <span className="mt-0.5 block truncate font-mono text-[12.5px] text-muted sm:text-[13px]">
-          {role.title} · {role.meta}
-        </span>
-        <span className="mt-1 block font-mono text-[12.5px] text-muted sm:hidden">
-          {role.dates}
-        </span>
-      </span>
-
-      <span className="hidden flex-shrink-0 font-mono text-[13px] text-muted sm:block">
-        {role.dates}
-      </span>
-    </>
-  );
+  const id = "work-" + entry.org.toLowerCase().replaceAll(" ", "-");
+  const Heading = clientOf ? "h4" : "h3";
 
   return (
-    <div className={isLast ? "" : "border-b border-line-soft"}>
-      {expandable ? (
-        <button
-          type="button"
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          className="flex w-full items-center gap-4 px-5 py-5 text-left transition-colors hover:bg-paper-soft/60 sm:px-6"
-        >
-          {head}
-
-          <span
-            aria-hidden
-            className={`flex h-5 w-5 flex-shrink-0 items-center justify-center text-muted-light transition-transform duration-300 ${
-              open ? "rotate-45" : ""
-            }`}
-          >
-            <svg
-              viewBox="0 0 16 16"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={1.5}
-            >
-              <path strokeLinecap="round" d="M8 3v10M3 8h10" />
-            </svg>
+    <div className={clientOf ? styles.client : styles.role}>
+      <div className={styles.header}>
+        <span className={styles.dates}>{entry.dates}</span>
+        {clientOf ? (
+          <span className={styles.branch} aria-hidden />
+        ) : (
+          <span className={styles.logo}>
+            <Image src={entry.logo} alt="" width={144} height={144} sizes="56px" />
           </span>
-        </button>
-      ) : (
-        <div className="flex w-full items-center gap-4 px-5 py-5 sm:px-6">
-          {head}
-          {/* Keeps the org names and dates aligned with the expandable rows,
-              which reserve this much width for their toggle. */}
-          <span aria-hidden className="h-5 w-5 flex-shrink-0" />
-        </div>
-      )}
-
-      <AnimatePresence initial={false}>
-        {expandable && open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <ul className="space-y-2.5 px-5 pl-[3.75rem] sm:px-6 sm:pl-[4.25rem]">
-              {role.detail?.map((line) => (
-                <li
-                  key={line}
-                  className="flex gap-3 font-body text-[15px] leading-relaxed text-muted"
-                >
-                  <span
-                    aria-hidden
-                    className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent"
-                  />
-                  {line}
-                </li>
-              ))}
-            </ul>
-            {role.clientEngagement && (
-              <div className="mx-5 mt-6 border-l-2 border-accent/30 pb-1 pl-5 sm:mx-6 sm:ml-[4.25rem]">
-                <p className="font-mono text-[12px] text-accent">client engagement</p>
+        )}
+        <div className={styles.copy}>
+          {clientOf && (
+            <p className={styles.eyebrow}>
+              Client engagement<span className="sr-only"> via {clientOf}</span>
+            </p>
+          )}
+          <Heading>
+            <button
+              type="button"
+              aria-expanded={open}
+              aria-controls={id}
+              onClick={() => onToggle(entry.org)}
+              className={styles.toggle}
+            >
+              {clientOf ? (
                 <Image
-                  src={role.clientEngagement.logo}
-                  alt=""
+                  src={entry.logo}
+                  alt={entry.org}
                   width={1200}
                   height={99}
-                  sizes="224px"
-                  className="mt-3 h-auto w-56 max-w-full"
+                  sizes="192px"
+                  className={styles.wordmark}
                 />
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h4 className="font-display text-[16px] font-semibold text-ink">
-                    {role.clientEngagement.name} · {role.clientEngagement.title}
-                  </h4>
-                  <span className="font-mono text-[12.5px] text-muted">
-                    {role.clientEngagement.dates}
-                  </span>
-                </div>
-                <ul className="mt-3 space-y-2.5">
-                  {role.clientEngagement.detail.map((line) => (
-                    <li key={line} className="flex gap-3 font-body text-[15px] leading-relaxed text-muted">
-                      <span aria-hidden className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-accent" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            <div className="h-6" aria-hidden />
-          </motion.div>
-        )}
-      </AnimatePresence>
+              ) : entry.org}
+              <span className={styles.icon} aria-hidden />
+            </button>
+          </Heading>
+          <p className={styles.title}>
+            {entry.title}
+            {entry.meta && <span>{entry.meta}</span>}
+          </p>
+        </div>
+        <p className={styles.summary}>{entry.summary}</p>
+      </div>
+      <div className={styles.details} id={id} aria-hidden={!open}>
+        <div>
+          <ul>
+            {entry.detail.map((line) => <li key={line}>{line}</li>)}
+          </ul>
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function Experience() {
-  return (
-    <section id="experience" className="scroll-mt-20 px-6 py-24 lg:px-8 lg:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          title="Where I've been"
-          lead="building AI agent workflows and automation"
-        />
+  const [expanded, setExpanded] = useState<string[]>([]);
+  const allOpen = expanded.length === organizations.length;
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-70px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 overflow-hidden rounded-xl border border-line"
-        >
-          {roles.map((role, i) => (
-            <Row
-              key={role.org}
-              role={role}
-              isLast={i === roles.length - 1}
-              defaultOpen={i === roles.findIndex((r) => r.detail?.length)}
-            />
+  function toggle(org: string) {
+    setExpanded((current) => current.includes(org)
+      ? current.filter((name) => name !== org)
+      : [...current, org]
+    );
+  }
+
+  return (
+    <section id="experience" aria-label="Experience" className="scroll-mt-20 pb-20 pt-12 lg:pt-14">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
+        <div className={styles.heading}>
+          <SectionHeading title="Experience" />
+          <button
+            type="button"
+            className={styles.expandAll}
+            onClick={() => setExpanded(allOpen ? [] : organizations)}
+          >
+            <svg aria-hidden width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d={allOpen ? "m4 2 4 4 4-4M4 14l4-4 4 4" : "m4 6 4-4 4 4M4 10l4 4 4-4"} />
+            </svg>
+            {allOpen ? "Collapse all" : "Expand all"}
+          </button>
+        </div>
+        <ol className={styles.timeline}>
+          {roles.map((role) => (
+            <li key={role.org}>
+              <TimelineEntry entry={role} open={expanded.includes(role.org)} onToggle={toggle} />
+              {role.clientEngagement && (
+                <TimelineEntry
+                  entry={role.clientEngagement}
+                  clientOf={role.org}
+                  open={expanded.includes(role.clientEngagement.org)}
+                  onToggle={toggle}
+                />
+              )}
+            </li>
           ))}
-        </motion.div>
+        </ol>
       </div>
     </section>
   );

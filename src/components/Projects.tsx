@@ -601,16 +601,33 @@ export default function Projects() {
   // room to show a card, and never when reduced motion is requested. Everyone
   // else keeps the plain rail. Resolved after mount so SSR markup stays stable.
   const [pinned, setPinned] = useState(false);
+  const initialTarget = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const query = window.matchMedia(
       "(min-width: 1024px) and (min-height: 700px) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
     );
     const apply = () => setPinned(query.matches);
+    // The browser follows a fragment before the pinned track adds its height.
+    // Preserve that initial destination without pulling readers back on resize.
+    if (query.matches && window.location.hash) {
+      initialTarget.current = document.querySelector<HTMLElement>(
+        "#projects ~ :target, #projects ~ * :target"
+      );
+    }
     apply();
     query.addEventListener("change", apply);
     return () => query.removeEventListener("change", apply);
   }, []);
+
+  useEffect(() => {
+    if (!pinned || !initialTarget.current) return;
+    const frame = requestAnimationFrame(() => {
+      initialTarget.current?.scrollIntoView({ behavior: "instant" });
+      initialTarget.current = null;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pinned]);
 
   return (
     <section id="projects" className="scroll-mt-20 py-24 lg:py-28">

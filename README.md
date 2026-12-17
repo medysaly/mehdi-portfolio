@@ -55,7 +55,8 @@ src/
 │   ├── CloudStack.tsx     # Animated SVG cloud architecture illustration
 │   ├── About.tsx          # Portrait, bio, and the tech grid
 │   ├── Projects.tsx       # Pinned carousel: vertical scroll drives it sideways
-│   ├── Experience.tsx     # Expandable role rows
+│   ├── Experience.tsx     # Work timeline with expandable roles and client work
+│   ├── Experience.module.css # Responsive timeline and client branch
 │   ├── Certifications.tsx # Degree and certs, real badge art
 │   ├── Coursework.tsx     # Filterable coursework grid
 │   ├── Contact.tsx        # Email, booking, socials
