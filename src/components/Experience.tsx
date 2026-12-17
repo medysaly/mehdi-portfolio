@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
 import styles from "./Experience.module.css";
@@ -9,7 +9,8 @@ type Entry = {
   org: string;
   title: string;
   meta?: string;
-  dates: string;
+  location?: string;
+  dates: string | { since: string };
   logo: string;
   summary: string;
   detail: string[];
@@ -32,15 +33,20 @@ const roles: Role[] = [
     ],
     clientEngagement: {
       org: "ISA GRUTMAN",
-      title: "Cloud & IT Consultant",
-      dates: "Sep 2026 – Present",
+      title: "Technical Solutions Engineer",
+      meta: "Contract",
+      location: "Miami, Florida, United States · Remote",
+      dates: { since: "2026-09" },
       logo: "/badges/isa-grutman.png",
-      summary: "I’m moving the team from Microsoft 365 to Google Workspace and updating their Shopify store.",
+      summary: "Providing cloud migration, IT administration, and web development services for Isa Grutman through my consultancy, Unkommon.",
       detail: [
-        "Leading a Microsoft 365 to Google Workspace migration across email, contacts, calendars, and tasks, including account setup, licenses, and aliases",
-        "Troubleshooting migration errors, reviewing import logs, and managing incremental imports ahead of the email cutover",
-        "Customizing Shopify theme code and CSS for reusable page templates, navigation, and responsive layouts, with changes reviewed in an unpublished theme",
-        "Documenting configurations, implementation decisions, and validation steps for maintenance and handoff",
+        "Leading a Microsoft 365 to Google Workspace migration, including email, contacts, calendars, and tasks.",
+        "Configuring Google Workspace accounts, licenses, and email aliases to support the transition between platforms.",
+        "Troubleshooting migration errors, reviewing import logs, and managing incremental data imports ahead of the email cutover.",
+        "Customizing Shopify theme code and CSS to build reusable page templates, refine navigation, and improve responsive layouts.",
+        "Developing and reviewing storefront changes in an unpublished theme before release.",
+        "Coordinating technical requirements with business stakeholders and external creative and marketing teams.",
+        "Documenting configurations, implementation decisions, and validation steps to support ongoing maintenance and handoff.",
       ],
     },
   },
@@ -76,6 +82,28 @@ const organizations = roles.flatMap(({ org, clientEngagement }) =>
   clientEngagement ? [org, clientEngagement.org] : [org]
 );
 
+function OngoingDates({ since }: { since: string }) {
+  // Count both the starting month and the current month on this static page.
+  const [months, setMonths] = useState<number | null>(null);
+  useEffect(() => {
+    const [year, month] = since.split("-").map(Number);
+    const now = new Date();
+    setMonths((now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1);
+  }, [since]);
+
+  const start = new Date(since).toLocaleDateString("en-US", {
+    month: "short", year: "numeric", timeZone: "UTC",
+  });
+  return (
+    <>
+      <time dateTime={since}>{start}</time> - Present
+      {months !== null && (
+        <span className={styles.duration}>{months} {months === 1 ? "mo" : "mos"}</span>
+      )}
+    </>
+  );
+}
+
 function TimelineEntry({
   entry,
   clientOf,
@@ -93,7 +121,9 @@ function TimelineEntry({
   return (
     <div className={clientOf ? styles.client : styles.role}>
       <div className={styles.header}>
-        <span className={styles.dates}>{entry.dates}</span>
+        <span className={styles.dates}>
+          {typeof entry.dates === "string" ? entry.dates : <OngoingDates since={entry.dates.since} />}
+        </span>
         {clientOf ? (
           <span className={styles.branch} aria-hidden />
         ) : (
@@ -132,6 +162,7 @@ function TimelineEntry({
             {entry.title}
             {entry.meta && <span>{entry.meta}</span>}
           </p>
+          {entry.location && <p className={styles.location}>{entry.location}</p>}
         </div>
         <p className={styles.summary}>{entry.summary}</p>
       </div>

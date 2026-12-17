@@ -163,6 +163,10 @@
 }
 .client .details { position: relative; }
 .client .dates { margin-top: 24px; }
+.duration { display: block; font-size: 12px; }
+.location { margin-top: 2px; color: #576984; font-size: 14px; text-wrap: balance; }
+.client .title { text-wrap: balance; }
+.client .title span { white-space: nowrap; }
 .client .icon { top: 16px; }
 .branch {
   position: relative;
@@ -221,6 +225,8 @@
   .summary, .details { font-size: 15px; }
   .icon, .client .icon { top: 6px; width: 32px; height: 32px; }
   .client { --inset: 14px; }
+  .duration { display: inline; white-space: nowrap; }
+  .duration::before { content: " · "; }
   .client::before { right: -12px; }
   .branch { height: 54px; }
   .wordmark { width: 176px; }
@@ -239,4 +245,5 @@
   .heading h2 { font-size: 30px; }
   .expandAll svg { display: none; }
   .dates, .client .dates { font-size: 11px; }
+  .duration { font-size: inherit; }
 }
