@@ -50,7 +50,9 @@ src/
 │   ├── layout.tsx         # Root layout, metadata, cal.com embed
 │   └── page.tsx           # Section order and the closing wash
 ├── components/
-│   ├── Hero.tsx           # Centred hero over the Marine Horizon wash
+│   ├── Hero.tsx           # Introduction, project link, resume and booking
+│   ├── Hero.module.css    # Responsive hero layout and motion
+│   ├── CloudStack.tsx     # Animated SVG cloud architecture illustration
 │   ├── About.tsx          # Portrait, bio, and the tech grid
 │   ├── Projects.tsx       # Pinned carousel: vertical scroll drives it sideways
 │   ├── Experience.tsx     # Expandable role rows
@@ -59,7 +61,7 @@ src/
 │   ├── Contact.tsx        # Email, booking, socials
 │   ├── Navbar.tsx         # Sticky nav with scroll-spy
 │   ├── SocialRail.tsx     # Fixed capsule of social links
-│   ├── MarineWash.tsx     # Shared gradient wash, hero and footer
+│   ├── MarineWash.tsx     # Gradient wash behind Contact and the footer
 │   ├── cta.tsx            # Resume and booking buttons, solid or glass
 │   ├── icons.tsx          # Icons plus email, resume and cal.com constants
 │   └── ui/                # Third-party components, kept close to source

@@ -1,93 +1,48 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { BookCallButton, glassPill, GlassLabel, ResumeButton } from "./cta";
-import MarineWash from "./MarineWash";
-import { LiquidButton } from "./ui/liquid-glass-button";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0 },
-};
-
-const ease = [0.16, 1, 0.3, 1] as const;
+import { BookCallButton, ResumeButton } from "./cta";
+import CloudStack from "./CloudStack";
+import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 pb-20 pt-28 lg:px-8"
-    >
-      {/* Marine Horizon sits furthest back. Same wash closes the page. */}
-      <MarineWash />
-
-      {/* Dot grid: the reference's signature hero texture. Masked so it
-          fades out toward the edges instead of stopping hard. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-dot-grid bg-dot [-webkit-mask-image:radial-gradient(75%_65%_at_50%_45%,#000,transparent)] [mask-image:radial-gradient(75%_65%_at_50%_45%,#000,transparent)]"
-      />
-
-      <div className="relative mx-auto w-full max-w-6xl">
-        {/* Centred column. Every child is laid out by the column rather than
-            by its own width, so the badge, the buttons and the status line
-            all share one axis with the headline. */}
-        <motion.div
-          initial="hidden"
-          animate="show"
-          transition={{ staggerChildren: 0.09, delayChildren: 0.05 }}
-          className="flex flex-col items-center text-center"
-        >
-          <motion.h1
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease }}
-            className="font-display text-[3rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink sm:text-[4rem] lg:text-display-1"
-          >
-            Hi, I&apos;m Mehdi.
-          </motion.h1>
-
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease }}
-            className="mt-6 max-w-2xl font-body text-lead text-ink-soft"
-          >
-            A cloud and AI engineer.
-            <br className="hidden sm:inline" /> I build the infrastructure and
-            the intelligent systems that run on it.
-          </motion.p>
-
-          <motion.div
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-3"
-          >
-            <LiquidButton asChild size="xl" className={glassPill}>
-              <a href="#projects" className="group">
-                <GlassLabel>
-                  See what I&apos;ve built
-                  <span className="transition-transform duration-300 group-hover:translate-y-0.5">
-                    &darr;
-                  </span>
-                </GlassLabel>
-              </a>
-            </LiquidButton>
+    <section id="top" className={styles.hero} aria-labelledby="hero-title">
+      <div className={styles.layout}>
+        <div className={styles.intro}>
+          <p className={styles.role}>
+            <svg aria-hidden width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round">
+              <path d="m12 3 10 5-10 5L2 8z" />
+              <path d="m2 12 10 5 10-5M2 16l10 5 10-5" strokeLinecap="round" />
+            </svg>
+            Cloud &amp; AI Engineer
+          </p>
+          <h1 id="hero-title" className={styles.title}>
+            Hi, I’m<br />
+            Mehdi Salhi<span>.</span>
+          </h1>
+          <p className={styles.description}>
+            I build cloud infrastructure on AWS and the AI systems that run on it.
+          </p>
+          <div className={styles.actions}>
+            <a href="#projects" className={styles.primary}>
+              View projects
+              <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 4v16m-7-7 7 7 7-7" />
+              </svg>
+            </a>
             <ResumeButton glass />
-            <BookCallButton glass />
-          </motion.div>
-
-          {/* Status line. Carries the personality the floating bubble used to,
-              now that there is no hero visual to hang it off. */}
-          <motion.p
-            variants={fadeUp}
-            transition={{ duration: 0.6, ease }}
-            className="mt-10 flex items-center gap-2 font-mono text-[12.5px] text-muted-light"
-          >
-            <span aria-hidden>&#9729;</span>
+            <BookCallButton size="md" />
+          </div>
+          <p className={styles.status}>
+            <span aria-hidden />
             probably deploying something right now
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
+        <CloudStack />
       </div>
-
+      <a href="#about" aria-label="Scroll to About" className={styles.scroll}>
+        <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 3v17m-6-6 6 6 6-6" />
+        </svg>
+      </a>
     </section>
   );
 }

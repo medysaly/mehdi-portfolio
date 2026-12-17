@@ -72,7 +72,7 @@ export default function Navbar() {
             height={160}
             className="h-8 w-8 flex-shrink-0 rounded-[10px] bg-ink object-cover"
           />
-          <span className="font-mono text-[14px] text-ink transition-opacity group-hover:opacity-60">
+          <span className="font-mono text-[14px] text-ink transition-opacity group-hover:opacity-60 max-[365px]:hidden max-[390px]:text-[12px]">
             mehdisalhi.com
           </span>
         </a>
@@ -101,7 +101,7 @@ export default function Navbar() {
               CTA opens a mail client straight away rather than scrolling. */}
           <a
             href={`mailto:${EMAIL}`}
-            className="rounded-full bg-ink px-4 py-2 font-display text-[14px] font-semibold text-white transition-opacity hover:opacity-80"
+            className="whitespace-nowrap rounded-full bg-ink px-4 py-2 font-display text-[14px] font-semibold text-white transition-opacity hover:opacity-80"
           >
             Get in touch
           </a>

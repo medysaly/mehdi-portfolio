@@ -31,11 +31,11 @@ const iconSize: Record<Size, string> = {
  * per placement rather than the default: the hero sits on the gradient, the
  * contact block sits on flat white where the same treatment nearly vanishes.
  */
-export const glassPill =
+const glassPill =
   "rounded-full font-display text-[15px] font-semibold text-ink h-[52px] px-6";
 
 /** Above the button's shadow layer, which paints at z-0. */
-export function GlassLabel({ children }: { children: ReactNode }) {
+function GlassLabel({ children }: { children: ReactNode }) {
   return (
     <span className="relative z-10 inline-flex items-center gap-2">
       {children}
@@ -57,10 +57,10 @@ export function ResumeButton({
   if (glass) {
     return (
       <LiquidButton asChild size="xl" className={glassPill}>
-        <a href={RESUME_URL} download={RESUME_FILENAME}>
+        <a href={RESUME_URL} download={RESUME_FILENAME} aria-label="Download resume">
           <GlassLabel>
             <DownloadIcon className={iconSize.md} />
-            Download resume
+            Resume
           </GlassLabel>
         </a>
       </LiquidButton>
@@ -101,24 +101,9 @@ function openInPopup(e: MouseEvent<HTMLAnchorElement>) {
 
 export function BookCallButton({
   size = "md",
-  glass = false,
 }: {
   size?: Size;
-  glass?: boolean;
 }) {
-  if (glass) {
-    return (
-      <LiquidButton asChild size="xl" className={glassPill}>
-        <a href={CAL_URL} onClick={openInPopup} {...calAttrs}>
-          <GlassLabel>
-            <CalendarIcon className={iconSize.md} />
-            Book a call
-          </GlassLabel>
-        </a>
-      </LiquidButton>
-    );
-  }
-
   return (
     <a
       href={CAL_URL}
