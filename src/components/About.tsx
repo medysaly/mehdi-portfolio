@@ -119,11 +119,11 @@ const cellBorders = cellLayout(skills);
 
 export default function About() {
   return (
-    <section id="about" className="scroll-mt-20 px-6 py-24 lg:px-8 lg:py-28">
-      <div className="mx-auto max-w-6xl">
+    <section id="about" className="scroll-mt-20 py-10 lg:py-12">
+      <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <SectionHeading title="The short version" />
 
-        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mt-7 grid gap-8 md:grid-cols-2 lg:mt-8 lg:gap-12">
           {/* Portrait + bio */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -142,7 +142,7 @@ export default function About() {
               />
             </div>
 
-            <div className="mt-8 space-y-6 font-body text-lead text-ink-soft">
+            <div className="mt-6 space-y-4 text-pretty font-body text-lead text-ink-soft">
               <p>
                 I&apos;m Mehdi, a cloud and AI engineer who loves building
                 things from scratch. There&apos;s nothing better than watching
@@ -168,21 +168,21 @@ export default function About() {
           >
             <p className="font-mono text-[14px] text-muted">tech I use</p>
 
-            <div className="mt-5 grid overflow-hidden rounded-xl border border-line sm:grid-cols-2">
+            <div className="mt-3 grid overflow-hidden rounded-xl border border-line sm:grid-cols-2">
               {skills.map((group, i) => (
                 <div
                   key={group.name}
-                  className={`border-line-soft p-6 ${cellBorders[i]}`}
+                  className={`border-line-soft p-4 lg:px-5 ${cellBorders[i]}`}
                 >
                   <h3 className="font-display text-[16px] font-semibold tracking-[-0.03em] text-ink">
                     {group.name}
                   </h3>
 
-                  <ul className="mt-3.5 flex flex-wrap gap-2">
+                  <ul className="mt-2.5 flex flex-wrap gap-1.5">
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="rounded-full bg-paper-soft px-3 py-1.5 font-mono text-[12.5px] text-muted"
+                        className="rounded-full bg-paper-soft px-2.5 py-1 font-mono text-[12.5px] text-muted"
                       >
                         {item}
                       </li>

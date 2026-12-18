@@ -610,7 +610,7 @@ function Rail() {
   };
 
   return (
-    <div className="mt-8">
+    <div className="mt-6">
       <ProgressCue active={active} onSelect={goTo} />
       <div ref={railRef} onScroll={syncActive} className={`${styles.track} ${styles.rail} no-scrollbar`}>
         <Cards active={active} onSelect={goTo} />
@@ -631,17 +631,26 @@ function PinnedTrack() {
 
   useLayoutEffect(() => {
     const track = trackRef.current;
-    if (!track) return;
+    const wrapper = wrapperRef.current;
+    const stage = track?.parentElement;
+    if (!track || !wrapper || !stage) return;
     const measure = () => {
       // A translated flex track can omit the final gutter from scrollWidth.
       const first = track.firstElementChild as HTMLElement;
       const last = track.lastElementChild as HTMLElement;
       setDistance(last.offsetLeft - first.offsetLeft);
+
+      // Trim the space left by centring the cards. Cap the top overlap so
+      // jumping to #projects always lands before horizontal travel starts.
+      const gutter = Math.max(0, stage.clientHeight - track.offsetTop - track.offsetHeight);
+      wrapper.style.marginBlockStart = `-${Math.min(gutter + 30, 160)}px`;
+      wrapper.style.marginBlockEnd = `-${gutter}px`;
     };
 
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(track);
+    observer.observe(stage);
     return () => observer.disconnect();
   }, []);
 
@@ -719,7 +728,7 @@ export default function Projects() {
   }, [pinned]);
 
   return (
-    <section id="projects" aria-label="Selected work" aria-roledescription="carousel" className="scroll-mt-20 pb-24 pt-12 lg:pb-28">
+    <section id="projects" aria-label="Selected work" aria-roledescription="carousel" className="scroll-mt-20 py-8 lg:py-10">
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         <SectionHeading
           title="Selected work"

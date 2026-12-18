@@ -12,9 +12,11 @@
   overscroll-behavior-x: contain;
 }
 .pinned {
+  pointer-events: none;
   --fade: clamp(0px, calc((100% - 980px) / 2), 240px);
   mask-image: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent);
 }
+.pinned > * { pointer-events: auto; }
 .card {
   position: relative;
   flex: 0 0 var(--card-width);
